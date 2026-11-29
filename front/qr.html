@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>باركود حجز المواعيد - عيادة شادو التخصصية</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        body { 
+            font-family: 'Cairo', sans-serif; 
+            background: radial-gradient(circle at top right, #0046de44, #010511 45%), #010511; 
+            color: #ffffff; 
+        }
+        .peach-border { border: 1px solid #feb192; }
+        .card-bg {
+            background: linear-gradient(145deg, rgba(0, 70, 222, 0.18), rgba(1, 5, 17, 0.9));
+            backdrop-filter: blur(12px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-6">
+    <div class="max-w-md w-full card-bg p-8 rounded-3xl peach-border shadow-2xl text-center space-y-6">
+        <div>
+            <span class="text-4xl">📱</span>
+            <h1 class="text-2xl font-extrabold text-white mt-2">باركود حجز المواعيد</h1>
+            <p class="text-[#feb192] text-sm mt-1">امسح الكود بالكاميرا للانتقال المباشر لصفحة الحجز</p>
+        </div>
+
+        <!-- حاوية الباركود (يتم توليده تلقائياً برمجياً) -->
+        <div class="bg-white p-6 rounded-2xl inline-block shadow-inner">
+            <div id="qrcode" class="flex justify-center"></div>
+        </div>
+
+        <p class="text-slate-300 text-sm leading-relaxed">
+            اجعل حجز مراجعيك إلكترونياً وبدون انتظار! علق هذا الباركود في صالة الاستقبال بالعيادة.
+        </p>
+
+        <div class="pt-4 border-t border-[#feb192]/30 flex gap-3">
+            <a href="/" class="flex-1 bg-[#0046de] text-white py-3 rounded-xl font-bold hover:bg-blue-600 transition peach-border text-center">
+                الموقع الرئيسي 🏠
+            </a>
+            <a href="/secretary" class="flex-1 bg-[#010511] text-[#feb192] py-3 rounded-xl font-bold hover:bg-white/5 transition peach-border text-center">
+                لوحة السكرتير ⚙️
+            </a>
+        </div>
+    </div>
+
+    <script>
+        // توليد الباركود لرابط الموقع الحالي تلقائياً وبدقة عالية
+        const currentUrl = window.location.origin;
+        new QRCode(document.getElementById("qrcode"), {
+            text: currentUrl,
+            width: 210,
+            height: 210,
+            colorDark: "#010511",
+            colorLight: "#ffffff",
+            correctLevel: QRCode.CorrectLevel.H
+        });
+    </script>
+</body>
+</html>
