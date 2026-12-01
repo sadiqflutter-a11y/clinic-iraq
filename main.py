@@ -182,5 +182,9 @@ def update_queue(clinic_id: str, queue_data: QueueUpdate):
     conn.close()
     return {"success": True, "current_number": queue_data.current_number}
 
+from fastapi.middleware.wsgi import WSGIMiddleware
+# أو ببساطة عبر استيراد التطبيق وجعله متوافقاً:
 from a2wsgi import ASGIMiddleware
+
+# تأكد أن السطر بهذا الشكل المفرد بدون أي تداخل دالات:
 wsgi_app = ASGIMiddleware(app)
