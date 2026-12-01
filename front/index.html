@@ -4,7 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>عيادة النور التخصصية | النظام الذكي لإدارة العيادات في البصرة</title>
+    <title>عيادة شادو التخصصية | النظام الذكي لإدارة العيادات في البصرة</title>
     <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
     <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
     <style>
@@ -28,7 +28,24 @@
         }
         
         .glow-effect {
-            box-shadow: 0 0 30px rgba(0, 70, 222, 0.3);
+            box-shadow: 0 0 35px rgba(0, 70, 222, 0.35);
+        }
+        
+        @keyframes pulseGlow {
+            0%,
+            100% {
+                transform: scale(1);
+                opacity: 0.9;
+            }
+            50% {
+                transform: scale(1.08);
+                opacity: 1;
+                filter: drop-shadow(0 0 12px rgba(254, 177, 146, 0.6));
+            }
+        }
+        
+        .animated-logo {
+            animation: pulseGlow 3s infinite ease-in-out;
         }
     </style>
 </head>
@@ -37,25 +54,28 @@
 
     <!-- شريط تنبيه السكرتير السري -->
     <div class="bg-gradient-to-r from-[#0046de] to-indigo-900 text-white text-xs md:text-sm py-2.5 px-4 text-center font-bold border-b border-[#feb192]/50 shadow-md">
-        🚀 عروض خاصة لأطباء البصرة — 🩺 لوحة السكرتير السرية: انقر مرتين على الشعار وأدخل الرمز <span class="bg-[#010511] text-[#feb192] px-2.5 py-0.5 rounded-lg font-black border border-[#feb192]">1234</span>
+        🚀 منظومة طبلة وسكرتارية عيادة شادو — 🩺 لوحة السكرتير السرية: انقر مرتين على الشعار وأدخل الرمز <span class="bg-[#010511] text-[#feb192] px-2.5 py-0.5 rounded-lg font-black border border-[#feb192]">1234</span>
     </div>
 
     <!-- شريط التنقل (Navbar) -->
     <nav class="sticky top-0 z-50 bg-[#010511]/90 backdrop-blur-md border-b border-[#feb192]/30">
         <div class="max-w-7xl mx-auto px-4 py-4 flex justify-between items-center">
             <div class="flex items-center gap-3">
-                <div id="secretLogo" title="انقر مرتين للوصول للوحة السكرتير" class="w-12 h-12 rounded-2xl bg-[#0046de] peach-border flex items-center justify-center text-2xl shadow-lg shadow-[#0046de]/40 cursor-pointer hover:scale-110 transition duration-300">
-                    🩺
+                <div id="secretLogo" title="انقر مرتين للوصول للوحة السكرتير" class="w-12 h-12 rounded-2xl bg-[#0046de] peach-border flex items-center justify-center text-xl shadow-lg shadow-[#0046de]/40 cursor-pointer hover:scale-110 transition duration-300 animated-logo font-black text-[#feb192]">
+                    SH
                 </div>
                 <div>
-                    <h1 class="font-extrabold text-lg text-white leading-tight">عيادة النور التخصصية</h1>
+                    <h1 class="font-extrabold text-lg text-white leading-tight flex items-center gap-1.5">
+                        عيادة شادو التخصصية <span class="text-[#feb192] text-sm">⭐</span>
+                    </h1>
                     <p class="text-xs text-[#feb192] font-semibold">تطوير وبرمجة: المبرمج صادق عبد الباري</p>
                 </div>
             </div>
             <div class="hidden md:flex items-center gap-6 text-sm font-bold text-slate-300">
                 <a href="#features" class="hover:text-[#feb192] transition">مميزات النظام</a>
                 <a href="#pricing" class="hover:text-[#feb192] transition">الأسعار والاشتراك</a>
-                <a href="https://wa.me/9647725889250?text=مرحباً%20المبرمج%20صادق،%20أريد%20حجز%20نسخة%20من%20نظام%20إدارة%20العيادات" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl transition shadow-lg shadow-emerald-900/30">
+                <a href="/qr" class="text-[#feb192] hover:underline transition">باركود العيادة 📱</a>
+                <a href="https://wa.me/9647700000000?text=مرحباً%20المبرمج%20صادق،%20أريد%20حجز%20نسخة%20من%20نظام%20إدارة%20العيادة" target="_blank" class="bg-emerald-600 hover:bg-emerald-500 text-white px-4 py-2 rounded-xl transition shadow-lg shadow-emerald-900/30">
                    واتساب المطور 💬
                 </a>
             </div>
@@ -65,128 +85,145 @@
         </div>
     </nav>
 
+    <!-- شاشة متابعة الدور المباشرة للمراجعين -->
+    <div class="max-w-4xl mx-auto px-4 pt-8">
+        <div class="card-bg peach-border-thick rounded-3xl p-5 md:p-6 shadow-2xl flex flex-col sm:flex-row items-center justify-between gap-4 relative overflow-hidden">
+            <div class="flex items-center gap-4 text-center sm:text-right">
+                <div class="w-14 h-14 rounded-2xl bg-emerald-600/20 border border-emerald-500 flex items-center justify-center text-2xl animated-logo font-black text-emerald-300">
+                    🟢
+                </div>
+                <div>
+                    <span class="text-xs font-extrabold text-emerald-400 tracking-wider uppercase">بث مباشر من عيادة شادو 🟢</span>
+                    <h3 class="text-lg md:text-xl font-black text-white">المراجع الحالي داخل غرفة الفحص</h3>
+                    <p class="text-xs text-slate-400">شاشة صالة الانتظار والمتابعة عن بُعد لتنظيم الدور بدون ازدحام</p>
+                </div>
+            </div>
+            <div class="bg-[#010511] peach-border px-8 py-3 rounded-2xl text-center shadow-inner">
+                <span class="text-xs text-slate-400 font-bold block">رقم الدور</span>
+                <span id="liveQueueNumber" class="text-4xl md:text-5xl font-black text-[#feb192]">0</span>
+            </div>
+        </div>
+    </div>
+
     <!-- الواجهة الترويجية الرئيسية -->
-    <header class="py-16 md:py-24 px-4 relative overflow-hidden">
+    <header class="py-12 md:py-20 px-4 relative overflow-hidden">
         <div class="max-w-7xl mx-auto grid md:grid-cols-2 gap-12 items-center">
             <div class="space-y-6 text-right">
                 <span class="bg-[#0046de]/30 peach-border text-[#feb192] px-4 py-2 rounded-full text-sm font-bold inline-flex items-center gap-2">
-                    ✨ النظام الذكي الأول لإدارة العيادات في البصرة
+                    <span class="animated-logo inline-block">⭐</span> النظام الذكي الأول لإدارة العيادات في البصرة
                 </span>
                 <h2 class="text-4xl md:text-6xl font-black leading-tight text-white tracking-wide">
-                    نظم عيادتك الطبية <span class="text-[#0046de] underline decoration-[#feb192] decoration-wavy">باحترافية تامة</span>
+                    وداعاً للدفاتر الورقية في <span class="text-[#0046de] underline decoration-[#feb192] decoration-wavy">عيادة شادو</span>
                 </h2>
                 <p class="text-slate-300 text-lg leading-relaxed">
-                    انتقل من الفوضى ودفاتر المواعيد التقليدية إلى منظومة رقمية متكاملة SaaS. حجوزات فورية، تنبيهات صوتية، وتأكيد تلقائي عبر الواتساب للمراجعين.
+                    منظومة طبلة إلكترونية متكاملة مصممة خصيصاً لسكرتارية والأطباء؛ تسجل العمر، السكن، المهنة، ونوع الفحص بدقة متناهية وتنظم السرة بضغطة زر.
                 </p>
 
                 <div class="flex flex-wrap gap-4 pt-4">
                     <a href="#booking" class="bg-[#0046de] text-white px-8 py-4 rounded-2xl font-extrabold text-lg hover:bg-blue-600 transition peach-border shadow-2xl shadow-[#0046de]/50 flex items-center gap-3">
-                        📅 جرب حجز موعد تجريبي الآن
+                        📅 حجز موعد أو تسجيل طبلة
                     </a>
-                    <a href="https://wa.me/9647700000000?text=مرحباً%20صادق،%20أريد%20الاستفسار%20عن%20تنصيب%20النظام%20لعيادتي" target="_blank" class="bg-emerald-600 text-white px-7 py-4 rounded-2xl font-extrabold text-lg hover:bg-emerald-500 transition border border-emerald-400 shadow-2xl flex items-center gap-3">
-                        💬 اطلب النظام لعيادتك فوراً
+                    <a href="/qr" class="bg-slate-800 hover:bg-slate-700 text-[#feb192] px-7 py-4 rounded-2xl font-extrabold text-lg transition peach-border shadow-2xl flex items-center gap-3">
+                        📱 عرض باركود العيادة
                     </a>
-                </div>
-
-                <!-- إحصائيات سريعة جاذبة للأطباء -->
-                <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-800">
-                    <div>
-                        <p class="text-2xl md:text-3xl font-black text-[#feb192]">50%</p>
-                        <p class="text-xs text-slate-400 font-semibold mt-1">توفير وقت الانتظار</p>
-                    </div>
-                    <div>
-                        <p class="text-2xl md:text-3xl font-black text-[#feb192]">100%</p>
-                        <p class="text-xs text-slate-400 font-semibold mt-1">دقة في المواعيد</p>
-                    </div>
-                    <div>
-                        <p class="text-2xl md:text-3xl font-black text-[#feb192]">24/7</p>
-                        <p class="text-xs text-slate-400 font-semibold mt-1">حجوزات مستمرة</p>
-                    </div>
                 </div>
             </div>
 
-            <!-- بطاقة معلومات العيادة التجريبية الجذابة -->
-            <div class="card-bg peach-border-thick p-8 md:p-10 rounded-3xl space-y-6 glow-effect relative">
+            <!-- بطاقة بصرية متحركة -->
+            <div class="card-bg peach-border-thick p-8 md:p-12 rounded-3xl space-y-6 glow-effect relative text-center overflow-hidden">
                 <div class="absolute -top-4 -right-4 bg-[#feb192] text-[#010511] font-black px-4 py-1.5 rounded-full text-xs shadow-lg">
-                    النسخة التجريبية المباشرة 🟢
+                    النسخة التخصصية المتكاملة 🟢
                 </div>
-                <h3 class="text-2xl font-extrabold text-[#feb192] border-b border-[#feb192]/30 pb-4">🩺 مميزات عيادة النور التخصصية</h3>
 
-                <ul class="space-y-4 text-slate-200 text-sm md:text-base font-semibold">
-                    <li class="flex items-center gap-3">
-                        <span class="bg-[#0046de] text-white p-1.5 rounded-xl">⚡</span> صفحة حجز عامة فاخرة برابط خاص لعيادتك.
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="bg-[#0046de] text-white p-1.5 rounded-xl">🔔</span> لوحة سكرتير محمية بررمز سري مع تنبيه صوتي فوري.
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="bg-[#0046de] text-white p-1.5 rounded-xl">💬</span> إرسال رسائل موافقة وتأكيد عبر الواتساب للمراجع بنقرة زر.
-                    </li>
-                    <li class="flex items-center gap-3">
-                        <span class="bg-[#0046de] text-white p-1.5 rounded-xl">📊</span> إدارة الحالات (مؤكد ✅، قيد الانتظار ⏳، ملغي ❌).
-                    </li>
-                </ul>
+                <div class="my-4 flex justify-center items-center">
+                    <div class="w-28 h-28 rounded-full bg-[#0046de]/20 border-2 border-[#feb192] flex items-center justify-center text-4xl shadow-2xl animated-logo relative font-black text-[#feb192]">
+                        SHADOW
+                        <div class="absolute inset-0 rounded-full border border-blue-400 animate-ping opacity-25"></div>
+                    </div>
+                </div>
 
-                <div class="bg-[#010511]/90 peach-border p-4 rounded-2xl text-xs text-slate-300 text-center font-bold">
+                <h3 class="text-2xl font-extrabold text-[#feb192]">🩺 عيادة شادو التخصصية</h3>
+                <p class="text-slate-300 text-sm font-semibold">
+                    تنظيم ذكي يناسب جميع الأعمار؛ السكرتير يدير الطبلة الإلكترونية بسهولة تامة، والمرافقون يتابعون الدور عبر الموبايل أو شاشة الصالة.
+                </p>
+
+                <div class="bg-[#010511]/90 peach-border p-4 rounded-2xl text-xs text-slate-300 font-bold">
                     📍 الموقع الحالي: البصرة - العراق | تصميم وبرمجة: المبرمج صادق عبد الباري
                 </div>
             </div>
         </div>
     </header>
 
-    <!-- قسم مميزات النظام (لماذا يشتري الطبيب هذا النظام؟) -->
+    <!-- قسم مميزات النظام (الذي تم إرجاعه وتنسيقه) -->
     <section id="features" class="py-20 px-4 bg-slate-950/60 border-y border-slate-800/80">
         <div class="max-w-7xl mx-auto space-y-12">
             <div class="text-center space-y-3">
                 <span class="bg-[#0046de]/20 peach-border text-[#feb192] px-4 py-1.5 rounded-full text-sm font-bold">استثمار ذكي لعيادتك</span>
-                <h3 class="text-3xl md:text-4xl font-black text-white">لماذا يختار أطباء البصرة منظومتنا؟</h3>
-                <p class="text-slate-400 text-sm md:text-base">كل ما تحتاجه لإدارة المرضى والقضاء على الزحام في قاعة الانتظار</p>
+                <br>
+                <br>
+                <h3 class="text-3xl md:text-4xl font-black text-white">لماذا يختار أطباء البصرة منظومة شادو؟</h3>
+                <p class="text-slate-400 text-sm md:text-base">كل ما تحتاجه لإدارة المرضى والقضاء على الازدحام في قاعة الانتظار</p>
             </div>
 
             <div class="grid md:grid-cols-3 gap-8">
                 <div class="card-bg peach-border p-8 rounded-3xl space-y-4 hover:scale-105 transition duration-300">
-                    <div class="w-14 h-14 rounded-2xl bg-[#0046de]/30 peach-border flex items-center justify-center text-3xl">🚀</div>
-                    <h4 class="text-xl font-bold text-white">سرعة حجز فائقة</h4>
-                    <p class="text-slate-300 text-sm leading-relaxed">المراجع يحجز موعده خلال ثوانٍ من هاتفه المحمول من المنزل بدون الحاجة للانتظار الطويل.</p>
+                    <div class="w-14 h-14 rounded-2xl bg-[#0046de]/30 peach-border flex items-center justify-center text-2xl font-black text-[#feb192]">📊</div>
+                    <h4 class="text-xl font-bold text-white">متابعة الدور من المنزل</h4>
+                    <p class="text-slate-300 text-sm leading-relaxed">المراجع يرى رقم الدور الحالي مباشرة على الموقع، فيحضر في الوقت المناسب بدون إجهاد أو وقوف طويلاً.</p>
                 </div>
                 <div class="card-bg peach-border p-8 rounded-3xl space-y-4 hover:scale-105 transition duration-300">
-                    <div class="w-14 h-14 rounded-2xl bg-[#0046de]/30 peach-border flex items-center justify-center text-3xl">🤖</div>
+                    <div class="w-14 h-14 rounded-2xl bg-[#0046de]/30 peach-border flex items-center justify-center text-2xl font-black text-[#feb192]">💬</div>
                     <h4 class="text-xl font-bold text-white">أتمتة الواتساب</h4>
-                    <p class="text-slate-300 text-sm leading-relaxed">رسائل جاهزة ومخصصة لتأكيد المواعيد وإرسال رقم الحجز للمراجع عبر الواتساب فور الموافقة.</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">رسائل جاهزة ومخصصة لتأكيد المواعيد وإرسال رقم التسلسل للمراجع بنقرة زر واحدة عبر الواتساب.</p>
                 </div>
                 <div class="card-bg peach-border p-8 rounded-3xl space-y-4 hover:scale-105 transition duration-300">
-                    <div class="w-14 h-14 rounded-2xl bg-[#0046de]/30 peach-border flex items-center justify-center text-3xl">🔒</div>
+                    <div class="w-14 h-14 rounded-2xl bg-[#0046de]/30 peach-border flex items-center justify-center text-2xl font-black text-[#feb192]">🔒</div>
                     <h4 class="text-xl font-bold text-white">أمان وخصوصية تامة</h4>
-                    <p class="text-slate-300 text-sm leading-relaxed">لوحة تحكم خاصة بالسكرتير محمية بررمز سري، مع قاعدة بيانات مشفرة ومحلية تحافظ على بيانات المرضى.</p>
+                    <p class="text-slate-300 text-sm leading-relaxed">لوحة تحكم خاصة بالسكرتير محمية بررمز سري، مع فرز دقيق للحجوزات حسب أيام الأسبوع والتخزين الدائمي.</p>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- قسم نموذج الحجز التجريبي -->
+    <!-- قسم نموذج الحجز والطبلة الإلكترونية -->
     <section id="booking" class="py-20 px-4">
         <div class="max-w-xl mx-auto card-bg peach-border-thick p-8 md:p-12 rounded-3xl shadow-2xl relative">
             <div class="text-center mb-8 space-y-2">
-                <span class="text-4xl">🗓️</span>
-                <h3 class="text-2xl md:text-3xl font-black text-white">جرب النظام الآن (حجز تجريبي)</h3>
-                <p class="text-[#feb192] text-sm font-semibold">أدخل بياناتك وشاهد كيف يظهر الحجز فوراً في لوحة السكرتير</p>
+                <span class="text-4xl animated-logo inline-block font-black text-[#feb192]">Sℋ</span>
+                <h3 class="text-2xl md:text-3xl font-black text-white">تسجيل موعد في عيادة شادو</h3>
+                <p class="text-[#feb192] text-sm font-semibold">أدخل بيانات المراجع لتجهيز الطبلة الإلكترونية ورقم الدور</p>
             </div>
 
-            <form id="appointmentForm" class="space-y-5">
+            <form id="appointmentForm" class="space-y-4">
                 <div>
-                    <label class="block text-sm font-bold text-slate-200 mb-2">الاسم الثلاثي للمراجع</label>
-                    <input type="text" id="patientName" required placeholder="مثلاً: كرار محمد حسن" class="w-full px-4 py-3.5 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
+                    <label class="block text-sm font-bold text-slate-200 mb-1.5">الاسم الثلاثي للمراجع</label>
+                    <input type="text" id="patientName" required placeholder="مثلاً: كرار محمد حسن" class="w-full px-4 py-3 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
+                </div>
+
+                <div class="grid grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-xs font-bold text-slate-200 mb-1.5">العمر (سنة)</label>
+                        <input type="number" id="patientAge" required placeholder="55" class="w-full px-3 py-3 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-200 mb-1.5">السكن / المنطقة</label>
+                        <input type="text" id="patientAddress" required placeholder="الزبير، العشار..." class="w-full px-3 py-3 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
+                    </div>
+                    <div>
+                        <label class="block text-xs font-bold text-slate-200 mb-1.5">المهنة</label>
+                        <input type="text" id="patientOccupation" required placeholder="سائق، كاسب..." class="w-full px-3 py-3 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
+                    </div>
                 </div>
 
                 <div>
-                    <label class="block text-sm font-bold text-slate-200 mb-2">رقم الهاتف (واتساب)</label>
-                    <input type="tel" id="patientPhone" required placeholder="077XXXXXXXX" class="w-full px-4 py-3.5 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de] text-left font-mono" dir="ltr">
+                    <label class="block text-sm font-bold text-slate-200 mb-1.5">رقم الهاتف (واتساب المراجع أو المرافق)</label>
+                    <input type="tel" id="patientPhone" required placeholder="077XXXXXXXX" class="w-full px-4 py-3 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de] text-left font-mono" dir="ltr">
                 </div>
 
                 <div class="grid grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-sm font-bold text-slate-200 mb-2">اليوم المفضل</label>
-                        <select id="preferredDay" class="w-full px-4 py-3.5 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">اليوم المفضل</label>
+                        <select id="preferredDay" class="w-full px-4 py-3 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
                             <option value="السبت">السبت</option>
                             <option value="الأحد">الأحد</option>
                             <option value="الإثنين">الإثنين</option>
@@ -196,21 +233,25 @@
                         </select>
                     </div>
                     <div>
-                        <label class="block text-sm font-bold text-slate-200 mb-2">نوع المراجعة</label>
-                        <select id="visitType" class="w-full px-4 py-3.5 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
-                            <option value="فحص جديد">فحص جديد</option>
-                            <option value="مراجعة">مراجعة</option>
+                        <label class="block text-sm font-bold text-slate-200 mb-1.5">نوع الإجراء / الحالة</label>
+                        <select id="visitType" class="w-full px-4 py-3 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
+                            <option value="كشف عام وفحص">كشف عام وفحص</option>
+                            <option value="توسيع وفحص خاص">توسيع وفحص خاص</option>
+                            <option value="فحص تخصصي دقيق">فحص تخصصي دقيق</option>
+                            <option value="تحضير / متابعة عملية">تحضير / متابعة عملية</option>
+                            <option value="سونار / فحص متقدم">سونار / فحص متقدم</option>
+                            <option value="رفع خيوط / مراجعة">رفع خيوط / مراجعة</option>
                         </select>
                     </div>
                 </div>
 
                 <div>
-                    <label class="block text-sm font-bold text-slate-200 mb-2">ملاحظات طبية (اختياري)</label>
-                    <input type="text" id="patientNotes" placeholder="أعراض مختصرة أو استفسار..." class="w-full px-4 py-3.5 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
+                    <label class="block text-sm font-bold text-slate-200 mb-1.5">ملاحظات إضافية (اختياري)</label>
+                    <input type="text" id="patientNotes" placeholder="ضغط، سكر، أو تفاصيل أخرى..." class="w-full px-4 py-3 rounded-xl bg-[#010511] text-white peach-border focus:outline-none focus:ring-2 focus:ring-[#0046de]">
                 </div>
 
                 <button type="submit" id="submitBtn" class="w-full bg-[#0046de] text-white py-4 rounded-xl font-extrabold text-lg hover:bg-blue-600 transition peach-border shadow-xl shadow-[#0046de]/40 cursor-pointer">
-                    تأكيد إرسال الحجز التجريبي 🚀
+                    تأكيد إرسال الحجز 🚀
                 </button>
             </form>
 
@@ -218,25 +259,29 @@
         </div>
     </section>
 
-    <!-- قسم الأسعار والعروض (جذاب لأصحاب العيادات) -->
+    <!-- قسم الأسعار -->
     <section id="pricing" class="py-20 px-4 bg-slate-950/80">
         <div class="max-w-4xl mx-auto text-center space-y-10">
             <div class="space-y-3">
-                <span class="bg-emerald-950 text-emerald-300 border border-emerald-600 px-4 py-1.5 rounded-full text-sm font-bold">باقة العيادات الاحترافية</span>
+                <span class="bg-emerald-950 text-emerald-300 border border-emerald-600 px-4 py-1.5 rounded-full text-sm font-bold">باقة العيادات التخصصية</span>
+
+                <br>
+                <br>
                 <h3 class="text-3xl md:text-4xl font-black text-white">استثمر في تطوير عيادتك اليوم</h3>
                 <p class="text-slate-400">احصل على نسختك الكاملة والمخصصة باسم عيادتك وشعارك الخاص في البصرة</p>
             </div>
 
             <div class="card-bg peach-border-thick p-8 md:p-12 rounded-3xl shadow-2xl max-w-lg mx-auto space-y-6">
-                <h4 class="text-2xl font-black text-[#feb192]">باقة عيادة النور الشاملة</h4>
+                <h4 class="text-2xl font-black text-[#feb192]">باقة عيادة شادو الشاملة</h4>
                 <div class="text-4xl font-black text-white">مخصصة حسب الطلب <span class="text-sm font-normal text-slate-400">/ مع الدعم الفني</span></div>
                 <ul class="space-y-3 text-right text-slate-200 text-sm font-semibold">
                     <li class="flex items-center gap-2">✅ ربط اسم عيادتك وشعارك الخاص</li>
-                    <li class="flex items-center gap-2">✅ لوحة سكرتير متكاملة مع تنبيهات صوتية</li>
+                    <li class="flex items-center gap-2">✅ شاشة حية لمتابعة رقم الدور الحالي للمراجعين</li>
+                    <li class="flex items-center gap-2">✅ لوحة سكرتير متكاملة مع تنبيهات صوتية دائمة</li>
+                    <li class="flex items-center gap-2">✅ فرز الحجوزات حسب أيام الأسبوع</li>
                     <li class="flex items-center gap-2">✅ رسائل واتساب آلية غير محدودة</li>
-                    <li class="flex items-center gap-2">✅ تنصيب مباشر ودعم فني في البصرة</li>
                 </ul>
-                <a href="https://wa.me/9647725889250?text=مرحباً%20المبرمج%20صادق،%20أريد%20شراء%20وتنصيب%20النظام%20الكامل%20لعيادتي" target="_blank" class="block w-full bg-emerald-600 hover:bg-emerald-500 text-white py-4 rounded-2xl font-extrabold text-lg transition shadow-xl shadow-emerald-900/40">
+                <a href="https://wa.me/9647700000000?text=مرحباً%20المبرمج%20صادق،%20أريد%20شراء%20وتنصيب%20النظام%20الكامل%20لعيادة%20شادو" target="_blank" class="block w-full bg-emerald-600 hover:bg-emerald-500 text-white py-4 rounded-2xl font-extrabold text-lg transition shadow-xl shadow-emerald-900/40">
                     💬 اطلب النظام لعيادتك الآن عبر واتساب
                 </a>
             </div>
@@ -246,14 +291,25 @@
     <!-- التذييل الرسمي والحقوق -->
     <footer class="bg-[#010511] border-t border-[#feb192]/30 text-slate-400 py-12 px-4 text-center text-sm space-y-3">
         <div class="max-w-4xl mx-auto space-y-2">
-            <p class="text-white font-black text-base">عيادة النور التخصصية — نظام إدارة العيادات الذكي (SaaS)</p>
+            <p class="text-white font-black text-base">عيادة شادو التخصصية — نظام إدارة العيادات الذكي (SaaS)</p>
             <p class="text-[#feb192] font-bold text-base">تصميم وبرمجة وتنفيذ: المبرمج صادق عبد الباري — البصرة، العراق 🇮🇶</p>
             <p class="text-xs text-slate-500">جميع الحقوق محفوظة © 2026</p>
         </div>
     </footer>
 
     <script>
-        // الانتقال للوحة السكرتير بالضغط المزدوج على الشعار
+        async function updateLiveQueue() {
+            try {
+                const res = await fetch('/api/queue/demo_clinic');
+                const data = await res.json();
+                document.getElementById('liveQueueNumber').innerText = data.current_number;
+            } catch (e) {
+                console.log(e);
+            }
+        }
+        updateLiveQueue();
+        setInterval(updateLiveQueue, 3000);
+
         document.getElementById('secretLogo').addEventListener('dblclick', async() => {
             const pin = prompt("🔐 أدخل الرمز السري للوحة السكرتير (1234):");
             if (!pin) return;
@@ -279,19 +335,21 @@
             }
         });
 
-        // معالجة إرسال الحجز التجريبي
         document.getElementById('appointmentForm').addEventListener('submit', async(e) => {
             e.preventDefault();
             const btn = document.getElementById('submitBtn');
             const statusMsg = document.getElementById('statusMsg');
 
             btn.disabled = true;
-            btn.innerText = "جاري حفظ الحجز في النظام...";
+            btn.innerText = "جاري حفظ الطبلة في النظام...";
 
             const payload = {
                 clinic_id: "demo_clinic",
                 patient_name: document.getElementById('patientName').value,
                 patient_phone: document.getElementById('patientPhone').value,
+                age: document.getElementById('patientAge').value + " سنة",
+                address: document.getElementById('patientAddress').value,
+                occupation: document.getElementById('patientOccupation').value,
                 preferred_day: document.getElementById('preferredDay').value,
                 visit_type: document.getElementById('visitType').value,
                 notes: document.getElementById('patientNotes').value
@@ -310,7 +368,7 @@
 
                 if (res.ok && data.success) {
                     statusMsg.className = "mt-4 text-center font-bold p-4 rounded-xl bg-emerald-950 text-emerald-300 border border-emerald-500 block";
-                    statusMsg.innerHTML = `تم حجز موعدك بنجاح! رقم الحجز: <span class="text-white underline font-extrabold">#${data.appointment.id}</span>.<br>يمكن للسكرتير رؤيته وموافقته فوراً في لوحة التحكم.`;
+                    statusMsg.innerHTML = `تم تسجيل موعدك بنجاح! رقم تسلسلك هو: <span class="text-white underline font-extrabold">#${data.appointment.id}</span>.<br>تابع الشاشة أعلى الصفحة لمعرفة متى يحين دورك.`;
                     document.getElementById('appointmentForm').reset();
                 } else {
                     throw new Error("فشل الحفظ");
@@ -320,7 +378,7 @@
                 statusMsg.innerText = "تعذر تسجيل الحجز، تأكد من تشغيل السيرفر.";
             } finally {
                 btn.disabled = false;
-                btn.innerText = "تأكيد إرسال الحجز التجريبي 🚀";
+                btn.innerText = "تأكيد إرسال الحجز 🚀";
             }
         });
     </script>
